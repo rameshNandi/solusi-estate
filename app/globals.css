@@ -1,0 +1,348 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode colors using your specific hex palette */
+    --background: 0 0% 100%; /* Pure white background */
+    --foreground: 201 63% 23%; /* #1A5276 - Dark teal for text */
+    --card: 0 0% 100%; /* Pure white cards */
+    --card-foreground: 201 63% 23%; /* #1A5276 - Dark teal for card text */
+    --popover: 0 0% 100%; /* Pure white popover */
+    --popover-foreground: 201 63% 23%; /* #1A5276 - Dark teal */
+    --primary: 204 64% 44%; /* #2980B9 - Medium blue */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
+    --secondary: 202 73% 71%; /* #85C1E9 - Light blue */
+    --secondary-foreground: 201 63% 23%; /* #1A5276 - Dark teal */
+    --muted: 202 73% 95%; /* Very light blue tint */
+    --muted-foreground: 201 63% 35%; /* Lighter version of dark teal */
+    --accent: 48 88% 70%; /* #F7DC6F - Light yellow */
+    --accent-foreground: 201 63% 23%; /* #1A5276 - Dark teal */
+    --destructive: 0 84.2% 60.2%; /* Red for errors */
+    --destructive-foreground: 0 0% 98%; /* White */
+    --border: 202 73% 85%; /* Light blue border */
+    --input: 202 73% 90%; /* Light blue input */
+    --ring: 204 64% 44%; /* #2980B9 - Medium blue focus ring */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark mode colors using your palette */
+    --background: 201 63% 8%; /* Very dark version of #1A5276 */
+    --foreground: 202 73% 90%; /* Light blue-gray */
+    --card: 201 63% 12%; /* Dark teal card */
+    --card-foreground: 202 73% 90%; /* Light blue-gray text */
+    --popover: 201 63% 12%; /* Dark teal popover */
+    --popover-foreground: 202 73% 90%; /* Light text */
+    --primary: 202 73% 71%; /* #85C1E9 - Light blue for dark mode */
+    --primary-foreground: 201 63% 8%; /* Dark text on primary */
+    --secondary: 204 64% 44%; /* #2980B9 - Medium blue */
+    --secondary-foreground: 202 73% 90%; /* Light text */
+    --muted: 201 63% 20%; /* Dark blue-gray */
+    --muted-foreground: 202 73% 60%; /* Medium light blue */
+    --accent: 45 93% 58%; /* #D4AC0D - Golden yellow */
+    --accent-foreground: 201 63% 8%; /* Dark text on accent */
+    --destructive: 0 62.8% 50%; /* Darker red for dark mode */
+    --destructive-foreground: 0 0% 98%; /* White */
+    --border: 201 63% 25%; /* Dark blue border */
+    --input: 201 63% 25%; /* Dark blue input */
+    --ring: 202 73% 71%; /* Light blue focus ring */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Ensure theme transitions work properly */
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Custom scrollbar with new palette */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/80;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection colors with new palette */
+::selection {
+  @apply bg-accent text-accent-foreground;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Theme transition for all elements */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Focus styles with new palette */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+}
+
+/* Mobile-first responsive utilities */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Gradient text using new palette */
+.gradient-text {
+  background: linear-gradient(135deg, #2980b9, #85c1e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #f7dc6f, #d4ac0d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom button hover effects */
+.btn-hover-scale {
+  transition: transform 0.2s ease-in-out;
+}
+
+.btn-hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Loading animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Hero carousel animation */
+@keyframes subtle-zoom {
+  0% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+.hero-slide {
+  animation: subtle-zoom 10s ease-out forwards;
+}
+
+/* Special styling for theme toggle on hero */
+.theme-toggle-hero button {
+  @apply bg-white/10 hover:bg-white/20 text-white border-white/20;
+}
+
+.theme-toggle-hero button:hover {
+  @apply bg-white/20;
+}
+
+/* New palette utility classes */
+.bg-dark-teal {
+  background-color: #1a5276;
+}
+
+.bg-medium-blue {
+  background-color: #2980b9;
+}
+
+.bg-light-blue {
+  background-color: #85c1e9;
+}
+
+.bg-light-yellow {
+  background-color: #f7dc6f;
+}
+
+.bg-golden-yellow {
+  background-color: #d4ac0d;
+}
+
+.text-dark-teal {
+  color: #1a5276;
+}
+
+.text-medium-blue {
+  color: #2980b9;
+}
+
+.text-light-blue {
+  color: #85c1e9;
+}
+
+.text-light-yellow {
+  color: #f7dc6f;
+}
+
+.text-golden-yellow {
+  color: #d4ac0d;
+}
+
+.border-dark-teal {
+  border-color: #1a5276;
+}
+
+.border-medium-blue {
+  border-color: #2980b9;
+}
+
+.border-light-blue {
+  border-color: #85c1e9;
+}
+
+.border-light-yellow {
+  border-color: #f7dc6f;
+}
+
+.border-golden-yellow {
+  border-color: #d4ac0d;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-blue-cool {
+  background: linear-gradient(135deg, #1a5276, #2980b9);
+}
+
+.bg-gradient-blue-light {
+  background: linear-gradient(135deg, #2980b9, #85c1e9);
+}
+
+.bg-gradient-warm {
+  background: linear-gradient(135deg, #f7dc6f, #d4ac0d);
+}
+
+.bg-gradient-contrast {
+  background: linear-gradient(135deg, #2980b9, #f7dc6f);
+}
+
+/* Hover effects with new colors */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(26, 82, 118, 0.15);
+}
+
+/* Card styles with new palette */
+.card-blue {
+  background: linear-gradient(145deg, #ffffff, #f8fbff);
+  border: 1px solid #85c1e9;
+}
+
+.card-warm {
+  background: linear-gradient(145deg, #ffffff, #fffdf8);
+  border: 1px solid #f7dc6f;
+}
+
+/* Button variants with new palette */
+.btn-primary {
+  background: #2980b9;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1a5276;
+}
+
+.btn-secondary {
+  background: #85c1e9;
+  color: #1a5276;
+}
+
+.btn-secondary:hover {
+  background: #2980b9;
+  color: white;
+}
+
+.btn-accent {
+  background: #f7dc6f;
+  color: #1a5276;
+}
+
+.btn-accent:hover {
+  background: #d4ac0d;
+}
+
+/* Remove debug styles */
+body::before {
+  display: none;
+}
